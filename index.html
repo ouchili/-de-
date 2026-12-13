@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="description" content="日语词典与假名意象解析。支持离线查词。">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>ことばの原型 · 日语意象词典</title>
+<style>
+:root{--bg:#faf9f6;--card:#fff;--text:#292923;--muted:#85857c;--line:#e9e7df;--accent:#718b76;--panel:#f2f2ed;--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}main{max-width:760px;margin:auto;padding:25px 18px calc(40px + var(--safe-bottom))}header{margin-bottom:20px}h1{font-size:25px;margin:0;letter-spacing:.04em}.sub{font-size:12px;color:var(--muted);margin-top:5px}.search{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;outline:none;color:var(--text)}.search:focus{border-color:var(--accent)}.bar{display:flex;gap:8px;align-items:center;margin:13px 0}.chip,.btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:20px;font-size:12px;cursor:pointer}.chip.active{background:#e9eee8;color:#48634d;border-color:#d8e2d7}.count{margin-left:auto;font-size:12px;color:var(--muted)}.entry{border-top:1px solid var(--line);padding:16px 2px}.head{display:flex;gap:12px}.main{flex:1;min-width:0}.wordline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.word{font-size:22px;font-weight:700}.reading{font-size:13px;color:var(--muted)}.meaning{line-height:1.65;margin-top:5px;overflow-wrap:anywhere}.pos{display:inline-block;margin-top:7px;padding:2px 7px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:11px}.star{font-size:23px;border:0;background:none;color:var(--muted);cursor:pointer;align-self:flex-start;padding:0 4px}.star.saved{color:#d69a37}.detailbtn{display:block;margin-top:10px;padding:0;border:0;background:none;color:var(--accent);font-size:12px;cursor:pointer}.detail{margin-top:12px;padding:12px;background:var(--panel);border-radius:10px}.dt{font-size:11px;color:var(--muted);margin-bottom:8px}.part{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}.part:last-child{border:0}.kana{min-width:25px;font-size:19px;font-weight:650}.empty,.loading{text-align:center;padding:35px 10px;color:var(--muted);line-height:1.7}.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:18px 0}.pagination button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 14px;cursor:pointer;color:var(--text)}.pagination button:disabled{opacity:.35;cursor:default}.note,footer{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}.progress{height:4px;background:#e9e7df;border-radius:9px;overflow:hidden;margin:14px 0}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}.status{font-size:12px;color:var(--muted);text-align:center;padding:10px}.hidden{display:none!important}.installtip{background:#eef1eb;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.6;margin:12px 0;color:#526453}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style>
+</head>
+<body><main>
+<header><div class="topline"><div><h1>ことばの原型</h1><div class="sub">日语词典 · 假名意象解析</div></div><span class="sub">PWA DICTIONARY</span></div></header>
+<input id="q" class="search" type="search" placeholder="搜索日语、假名或中文释义……" autocomplete="off" enterkeyhint="search">
+<div class="bar"><button class="chip active" id="all">全部</button><button class="chip" id="favorites">我的收藏</button><span class="count" id="count">准备词库…</span></div>
+<div id="setup" class="hidden"><div class="status" id="status">正在准备离线词库…</div><div class="progress"><i id="progress"></i></div></div>
+<section id="results"><div class="loading">正在初始化词典…</div></section>
+<div class="pagination"><button id="prev">上一页</button><span id="pageinfo">1 / 1</span><button id="next">下一页</button></div>
+<div class="installtip" id="installtip">安装到手机：Android 用浏览器菜单中的“安装应用/添加到主屏幕”；iPhone 用 Safari 打开，点“分享”→“添加到主屏幕”。</div>
+<div class="note">首次打开需要下载约 19 MB 的词库。下载完成后，词条数据和页面资源会保存在本机，可离线查询。收藏保存在当前浏览器。</div>
+<footer>词库数据：Tomoshi（Y1Z）开放数据层，源自 JMdict 等开放数据；本项目筛除纯片假名表记词条并整理为精简词库。数据按 CC BY-SA 4.0 许可共享。假名意象解析为个人联想与探索性假说，不代表已确立的日语词源或语言学结论。</footer>
+</main>
+<script>
+const meanings={
+あ:"向外敞开",い:"有力的、有生命力的点",う:"内收",え:"定位、原点",お:"充实、扩展",
+か:"发散过程中聚合；分离、改变状态",き:"能量聚集",く:"锁定；陷入、汇聚、倾向",け:"附着、细微之物",こ:"向内聚；小、坚固",
+さ:"释放；轻快、爽利",し:"透入、填充",す:"不可阻挡；笔直穿过、空隙",せ:"迫近、先决条件、基础",そ:"表面、指向",
+た:"接触、释放能量",ち:"小而密集的聚合",つ:"连接两个点；持续、推进",て:"接合、传递",と:"中界；界限、到达、回扯",
+な:"有力的延展",に:"紧密贴合",ぬ:"克服阻力",ね:"一大把；聚束后散开",の:"勾住、勾连",
+は:"破开；边缘、爆发",ひ:"细长拉伸",ふ:"持续吹气；摇晃、膨胀",へ:"漏；瘪下去产生边缘",ほ:"松开、释放",
+ま:"包裹、环绕",み:"充盈、实体化",む:"聚集于焦点",め:"注目之处、焦点",も:"拉扯；包含、叠加、模糊",
+や:"势不可挡",ゆ:"柔韧",よ:"存在、充裕；从容、空余",
+ら:"收集、汇集",り:"条理、分离",る:"流转、循环",れ:"接连、递变",ろ:"空洞、缺少支持",
+わ:"整合被崩解散开的事物",を:"在什么之上",ん:"持续一会；余韵、停留、收束"
+};
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hira=s=>[...String(s||'')].map(c=>{const n=c.charCodeAt(0);return n>=0x30a1&&n<=0x30f6?String.fromCharCode(n-0x60):c}).join('');
+function parts(reading){return [...hira(reading)].filter(c=>/[ぁ-ゖ]/.test(c)).map(c=>({kana:c,meaning:meanings[c]||'尚未定义'}))}
+let db=null,page=1,pages=1,query='',favoriteMode=false,items=[],total=0,requestId=0;const pageSize=30;
+let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('jpdict-favs')||'[]'))}catch(e){}
+function status(s,p){$('status').textContent=s;if(p!==undefined)$('progress').style.width=p+'%'}
+async function loadDatabase(){
+ $('setup').classList.remove('hidden');
+ try{
+  status('检查本机词库…',3);
+  const cache=('caches'in window)?await caches.open('kotoba-pwa-v1'):null;let resp=cache?await cache.match('./dictionary.db.gz'):null;if(!resp){resp=await fetch('./dictionary.db.gz');if(!resp.ok)throw Error('词库下载失败');if(cache)await cache.put('./dictionary.db.gz',resp.clone())}
+  const totalBytes=Number(resp.headers.get('content-length'))||0;let compressed;
+  if(resp.body&&resp.body.getReader){const reader=resp.body.getReader(),chunks=[];let got=0;while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;status('正在下载词库 '+(totalBytes?Math.round(got/totalBytes*100):'')+'%',totalBytes?Math.min(75,Math.round(got/totalBytes*75)):30)}compressed=new Uint8Array(got);let off=0;for(const c of chunks){compressed.set(c,off);off+=c.length}}
+  else compressed=new Uint8Array(await resp.arrayBuffer());
+  status('正在解压词库…',80);
+  if(!('DecompressionStream'in window))throw Error('当前浏览器不支持本地解压，请更新浏览器');
+  const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  status('正在启动查询引擎…',91);
+  const SQL=await initSqlJs({locateFile:f=>'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/'+f});
+  db=new SQL.Database(raw);raw.fill(0);compressed.fill(0);
+  db.exec('CREATE INDEX IF NOT EXISTS idx_words_sort ON words(sort_key, word);');
+  $('setup').classList.add('hidden');$('count').textContent='词库已就绪';load();
+ }catch(e){$('setup').classList.add('hidden');$('results').innerHTML='<div class="empty">词库初始化失败：'+esc(e.message)+'<br>请保持网络连接，重新打开页面再试。</div>';console.error(e)}
+}
+function load(){if(!db)return;const id=++requestId;$('results').innerHTML='<div class="loading">正在查询…</div>';
+ try{
+  const params=[];let where='';
+  if(favoriteMode){const ids=[...favorites];if(!ids.length){items=[];total=0;pages=1;render();return}where='WHERE word IN ('+ids.map(()=>'?').join(',')+')';params.push(...ids)}
+  if(query){const q='%'+query+'%',qh='%'+hira(query)+'%';where+=(where?' AND ':'WHERE')+' (word LIKE ? OR reading LIKE ? OR meaning LIKE ? OR word LIKE ? OR reading LIKE ?)';params.push(q,q,q,qh,qh)}
+  const countStmt=db.prepare('SELECT COUNT(*) AS n FROM words '+where);countStmt.bind(params);countStmt.step();total=countStmt.getAsObject().n;countStmt.free();pages=Math.max(1,Math.ceil(total/pageSize));page=Math.min(page,pages);
+  const stmt=db.prepare('SELECT id,word,reading,meaning,pos FROM words '+where+' ORDER BY sort_key, word LIMIT ? OFFSET ?');stmt.bind([...params,pageSize,(page-1)*pageSize]);items=[];while(stmt.step())items.push(stmt.getAsObject());stmt.free();if(id!==requestId)return;
+  $('count').textContent=total.toLocaleString()+' 个词条';render();
+ }catch(e){$('results').innerHTML='<div class="empty">查询失败：'+esc(e.message)+'</div>'}
+}
+function render(){let shown=items;if(!shown.length){$('results').innerHTML='<div class="empty">'+(favoriteMode?'还没有收藏词条。':'没有找到匹配的词条。')+'</div>'}else $('results').innerHTML=shown.map(w=>{const fav=favorites.has(w.word);return `<article class="entry"><div class="head"><div class="main"><div class="wordline"><span class="word">${esc(w.word)}</span><span class="reading">${esc(w.reading)}</span></div><div class="meaning">${esc(w.meaning)}</div>${w.pos?`<span class="pos">${esc(w.pos)}</span>`:''}<button class="detailbtn" data-detail="${esc(w.id)}">查看拆解　＋</button><div class="detail" data-panel="${esc(w.id)}" hidden><div class="dt">假名意象拆解 · 个人联想</div>${parts(w.reading).map(p=>`<div class="part"><span class="kana">${esc(p.kana)}</span><span>${esc(p.meaning)}</span></div>`).join('')}</div></div><button class="star ${fav?'saved':''}" data-star="${esc(w.word)}" aria-label="收藏">${fav?'★':'☆'}</button></div></article>`}).join('');$('pageinfo').textContent=page+' / '+pages;$('prev').disabled=page<=1;$('next').disabled=page>=pages}
+$('results').addEventListener('click',e=>{const d=e.target.closest('[data-detail]'),s=e.target.closest('[data-star]');if(d){const panel=$('results').querySelector(`[data-panel="${CSS.escape(d.dataset.detail)}"]`);if(panel){panel.hidden=!panel.hidden;d.textContent=panel.hidden?'查看拆解　＋':'收起拆解'}}if(s){const w=s.dataset.star;if(favorites.has(w))favorites.delete(w);else favorites.add(w);localStorage.setItem('jpdict-favs',JSON.stringify([...favorites]));render()}});
+let debounce;$('q').addEventListener('input',e=>{query=e.target.value.trim();page=1;clearTimeout(debounce);debounce=setTimeout(load,250)});$('prev').onclick=()=>{if(page>1){page--;load()}};$('next').onclick=()=>{if(page<pages){page++;load()}};
+$('all').onclick=()=>{favoriteMode=false;$('all').classList.add('active');$('favorites').classList.remove('active');page=1;load()};$('favorites').onclick=()=>{favoriteMode=true;$('favorites').classList.add('active');$('all').classList.remove('active');page=1;load()};
+const swReady=('serviceWorker'in navigator)?navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).catch(e=>{console.warn(e)}):Promise.resolve();
+swReady.then(()=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js';script.onload=loadDatabase;script.onerror=()=>{$('results').innerHTML='<div class="empty">查询引擎加载失败。请检查网络后刷新。</div>'};document.head.appendChild(script)});
+</script>
+</body></html>

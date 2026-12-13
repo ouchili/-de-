@@ -1,0 +1,42 @@
+ことばの原型 · 日语意象词典（PWA）
+
+这是一个可部署到静态网站托管服务的 PWA 项目，支持 Android、iPhone 和电脑浏览器。
+
+【项目内容】
+- index.html：词典界面与搜索逻辑
+- dictionary.db.gz：约 18 万条词库的压缩文件（约 19 MB）
+- sw.js：离线缓存
+- manifest.webmanifest：手机安装信息
+- icons：应用图标
+
+【发布方式：GitHub Pages】
+1. 登录 https://github.com/ ，新建一个公开仓库，例如 kotoba-dictionary。
+2. 解压本项目 ZIP，将里面的所有文件和文件夹直接上传到仓库根目录（不要把整个外层文件夹再套一层）。
+3. 在仓库 Settings → Pages。
+4. 在 Build and deployment 中选择 Deploy from a branch。
+5. Branch 选择 main，目录选择 /(root)，保存。
+6. 等待 GitHub Pages 部署完成，页面会给出公开网址。这个网址即可放到自媒体简介或文章里。
+
+注意：GitHub Pages 对单文件大小有限制，本项目的压缩词库约 19 MB，低于 100 MB 单文件限制。
+
+【用户如何使用】
+Android：Chrome 打开网址，菜单中选择“安装应用”或“添加到主屏幕”。
+iPhone：Safari 打开网址，点分享按钮 → 添加到主屏幕。
+首次打开需联网下载词库和查询引擎。下载完成后，页面资源与词库会缓存到设备，可离线查询。
+
+【重要技术说明】
+- 搜索引擎 sql.js 从 jsDelivr CDN 加载，首次打开时需要联网；Service Worker 会缓存成功加载的脚本和 WASM 文件。
+- 词库压缩包由浏览器原生 gzip 解压后加载到 SQLite/WASM。数据库文件约 45 MB，手机内存占用会高于文件大小。较旧或低内存手机可能需要等待加载。
+- iPhone 请使用较新的 iOS Safari。若系统清理网站数据或用户手动清除浏览记录，离线缓存可能被清除。
+- PWA 的离线缓存由浏览器管理，不等同于永久存储保证。
+
+【词库许可与署名】
+本项目使用 Tomoshi（Y1Z）开放数据层中的词典数据。该开放数据层主要基于 JMdict / KANJIDIC2 等来源；上游说明大部分表以 CC BY-SA 4.0 提供，并要求署名 EDRDG 与 Tomoshi（Y1Z）、标明修改，并对衍生数据采用相同或兼容许可。
+本项目的修改：筛除纯片假名表记条目，将词条整理为精简 SQLite 表结构，并压缩为 gzip 供网页下载。词库数据部分以 CC BY-SA 4.0 共享。
+署名建议：
+“日语词典数据基于 Tomoshi（Y1Z）开放数据层及 JMdict（EDRDG），经筛除纯片假名表记条目、重整字段后使用。数据依 CC BY-SA 4.0 许可共享。Tomoshi 与其标识仅用于数据来源署名，不表示本项目由其制作或背书。”
+原始项目与许可说明：https://github.com/tomoshi-app/tomoshi-dict-data
+JMdict 许可说明：https://www.edrdg.org/edrdg/licence.html
+CC BY-SA 4.0：https://creativecommons.org/licenses/by-sa/4.0/
+
+假名意象解析是个人联想与探索性假说，不代表已确立的日语词源学结论。

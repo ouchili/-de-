@@ -1,0 +1,21 @@
+词库数据来源与许可
+
+本项目使用 Tomoshi（Y1Z）开放数据层中的词典数据。该开放数据层基于 JMdict / KANJIDIC2 等开放数据，并包含 Tomoshi 的衍生中文数据。上游仓库说明：大部分数据表以 Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）提供；KANJIDIC2 / KanjiVG 等个别表可能适用不同许可。本项目当前发布的精简词库是从用户提供的开放数据文件中筛选、重整而来。
+
+本项目对数据所作修改：
+1. 排除纯片假名表记条目（按表记形式筛选，并非语义判断）；
+2. 将词条整理为 word、reading、meaning、pos、sort_key 等字段；
+3. 重新打包为 SQLite，并使用 gzip 压缩供 PWA 下载。
+
+署名：
+- JMdict / KANJIDIC2 lineage: Electronic Dictionary Research and Development Group (EDRDG)
+- Derived Chinese-language data: Tomoshi (Y1Z)
+- Original data repository: https://github.com/tomoshi-app/tomoshi-dict-data
+- JMdict licence: https://www.edrdg.org/edrdg/licence.html
+
+本项目精简词库的数据部分按 CC BY-SA 4.0 许可共享：
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Tomoshi 名称及标识不属于数据许可授权范围。本项目仅作数据来源署名，不表示由 Tomoshi 制作或背书。
+
+注意：原始数据库包含按表区分的许可信息；如未来加入其他数据表或数据层，应重新核对对应许可与 NOTICE，不应将本说明视为对原始数据库所有内容的统一许可判断。
